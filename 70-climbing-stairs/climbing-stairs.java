@@ -2,19 +2,17 @@ class Solution {
     public int climbStairs(int n) {
        int m = 1;
        int o = 2;
-       for(int i = 2; i< n;i++ ){
-        if(i%2==0){
-            m = m+o;
-        }
-        else{
-            o = m+o;
-        }
-       }
-       if(n%2==0){
-        return o;
+       int c = 0;
+       if(n==1||n==2){
+        return n;
        }
        else{
-        return m;
+       for(int i = 2; i< n;i++ ){
+            c = m+o;
+            m = o;
+            o = c;
+       }
+       return c;
        }
     }
 }
